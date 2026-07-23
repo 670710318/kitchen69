@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>หน้าร้านทดลอง</title>
+</head>
+
+<body>
+    <h1>หน้าร้านทดลอง</h1>
+    <pre id="out">กำลังสั่งอาหาร...</pre>
+    <script>
+        fetch("https://cautious-garbanzo-jj9jq6wjgrvqc5rr4-8080.app.github.dev/menu")
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById("out").innerText =
+                    JSON.stringify(data, null, 2)
+            })
+            .catch(err => {
+                document.getElementById("out").innerText =
+                    "โดนยามบล็อก " + err
+            })
+    </script>
+</body>
+
+</html>
